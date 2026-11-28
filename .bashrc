@@ -1,7 +1,7 @@
 # Enable the subsequent settings only in interactive sessions
 case $- in
-  *i*) ;;
-    *) return;;
+	*i*) ;;
+		*) return;;
 esac
 
 # Find the dotfiles from wherever ~/.bashrc links to
@@ -88,11 +88,11 @@ OMB_USE_SUDO=false
 # Example format: completions=(ssh git bundler gem pip pip3)
 # Add wisely, as too many completions slow down shell startup.
 completions=(
-  #defaults
-  git
-  asdf
-  composer
-  bash
+	#defaults
+	git
+	asdf
+	composer
+	bash
 )
 
 # Which aliases would you like to load? (aliases can be found in ~/.oh-my-bash/aliases/*)
@@ -100,8 +100,8 @@ completions=(
 # Example format: aliases=(vagrant composer git-avh)
 # Add wisely, as too many aliases slow down shell startup.
 aliases=(
-  general
-  rob
+	general
+	rob
 )
 
 # Which plugins would you like to load? (plugins can be found in ~/.oh-my-bash/plugins/*)
@@ -109,10 +109,10 @@ aliases=(
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(
-  rob
-  git
-  asdf
-  donottrack
+	rob
+	git
+	asdf
+	donottrack
 )
 
 # Which plugins would you like to conditionally load? (plugins can be found in ~/.oh-my-bash/plugins/*)
@@ -134,9 +134,9 @@ fi
 
 # Preferred editor for local and remote sessions
 if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR='vim'
+	export EDITOR='vim'
 else
-  export EDITOR='nano'
+	export EDITOR='nano'
 fi
 #export VISUAL='code'
 

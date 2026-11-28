@@ -1,19 +1,19 @@
 Host *.drush.in
-    HostKeyAlgorithms +ssh-rsa
-    PubkeyAcceptedAlgorithms +ssh-rsa
+	HostKeyAlgorithms +ssh-rsa
+	PubkeyAcceptedAlgorithms +ssh-rsa
 
 Host *.acquia.com
-    IdentityFile ~/.ssh/acquia
-    #IdentitiesOnly yes # see NOTES below
-    #AddKeysToAgent yes
+	IdentityFile ~/.ssh/acquia
+	#IdentitiesOnly yes # see NOTES below
+	#AddKeysToAgent yes
 
 Host *.acquia-sites.com
-    IdentityFile ~/.ssh/acquia
-    #IdentitiesOnly yes # see NOTES below
-    #AddKeysToAgent yes
+	IdentityFile ~/.ssh/acquia
+	#IdentitiesOnly yes # see NOTES below
+	#AddKeysToAgent yes
 
 # BEGIN: Platform.sh certificate configuration
 Host *.platform.sh
-  Include ~/.platformsh/ssh/*.config
+	Include ~/.platformsh/ssh/*.config
 Host *
 # END: Platform.sh certificate configuration

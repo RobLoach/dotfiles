@@ -114,7 +114,7 @@ set menu-complete-display-prefix on
 "\e[Z": menu-complete-backward
 
 $if Bash                            # same effect as "bind Space:magic-space" in ~/.bashrc
-  Space: magic-space
+	Space: magic-space
 $endif
 
 "\C-x\C-r": re-read-init-file
@@ -145,22 +145,22 @@ $endif
 "\eiq": "\eb\C-v\"\ef\C-v\""
 
 $if Bash
-    # Alias for C-xC-e that matches fish
-    "\ee": edit-and-execute-command
-    # Append pager, fish-inspired
-    "\ep": "\C-e | less"
+	# Alias for C-xC-e that matches fish
+	"\ee": edit-and-execute-command
+	# Append pager, fish-inspired
+	"\ep": "\C-e | less"
 
-    # Auto-pairs -- let's try if this is more convenient than annoying...
-    #"\"": "\C-v\"\C-v\"\C-b"
-    #"\'": "\C-v\'\C-v\'\C-b"
-    #"(": "\C-v()\C-b"
-    # Surround current line with $()
-    "\ei$": "\C-a$\C-v(\C-e)"
+	# Auto-pairs -- let's try if this is more convenient than annoying...
+	#"\"": "\C-v\"\C-v\"\C-b"
+	#"\'": "\C-v\'\C-v\'\C-b"
+	#"(": "\C-v()\C-b"
+	# Surround current line with $()
+	"\ei$": "\C-a$\C-v(\C-e)"
 $endif
 
 # Call method in IRB. See .irbrc
 $if Ruby
-    "\C-x\C-p": "toggle_object_complete\n"
-    "\C-x\C-h": "Hirb::View.toggle_formatter\n"
-    "\C-x\C-l": "toggle_db_logging\n"
+	"\C-x\C-p": "toggle_object_complete\n"
+	"\C-x\C-h": "Hirb::View.toggle_formatter\n"
+	"\C-x\C-l": "toggle_db_logging\n"
 $endif

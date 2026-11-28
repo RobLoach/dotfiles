@@ -36,7 +36,7 @@
 	untracked = red bold
 
 [pull]
-    rebase = false
+	rebase = false
 
 [push]
 	autoSetupRemote = true

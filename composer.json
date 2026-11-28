@@ -3,9 +3,9 @@
 	"description": "RobLoach's Dotfiles",
 	"homepage": "https://github.com/robloach/dotfiles",
 	"license": "Zlib",
-    "require": {
-        "pantheon-systems/terminus": "*"
-    },
+	"require": {
+		"pantheon-systems/terminus": "*"
+	},
 	"scripts": {
 	}
 }
