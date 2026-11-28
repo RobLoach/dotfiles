@@ -1,15 +1,21 @@
 #! bash oh-my-bash.module
 
-# Path
-export PATH="$PATH\
-:$HOME/.bin\
-:$HOME/.local/bin\
-:$HOME/Documents/RetroArch\
-:$HOME/.cargo/bin\
-:$HOME/.lando/bin\
-:$DOTFILES/vendor/bin\
-:$HOME/.config/composer/vendor/bin\
-:$DOTFILES/node_modules/.bin";
+# Path: append each existing directory once, so nested shells don't grow it
+for dir in \
+	"$HOME/.bin" \
+	"$HOME/.local/bin" \
+	"$HOME/Documents/RetroArch" \
+	"$HOME/.cargo/bin" \
+	"$HOME/.lando/bin" \
+	"$DOTFILES/vendor/bin" \
+	"$HOME/.config/composer/vendor/bin" \
+	"$DOTFILES/node_modules/.bin"; do
+	if [[ -d $dir && ":$PATH:" != *":$dir:"* ]]; then
+		PATH="$PATH:$dir"
+	fi
+done
+unset dir
+export PATH
 
 # Dotenv
 if [[ -f "${HOME}/.env" ]]; then
@@ -34,7 +40,9 @@ export TERMINUS_HIDE_GIT_MODE_WARNING=1
 # Sets what emsdk_env.sh would, without it running Python on every shell (~0.3s)
 if [[ -f "${DOTFILES}/dependencies/emsdk/.emscripten" ]]; then
 	export EMSDK="${DOTFILES}/dependencies/emsdk"
-	export PATH="${EMSDK}:${EMSDK}/upstream/emscripten:${PATH}"
+	if [[ ":$PATH:" != *":${EMSDK}:"* ]]; then
+		export PATH="${EMSDK}:${EMSDK}/upstream/emscripten:${PATH}"
+	fi
 	emsdk_node=("${EMSDK}"/node/*/bin/node)
 	if [[ -x ${emsdk_node[-1]} ]]; then
 		export EMSDK_NODE="${emsdk_node[-1]}"
