@@ -55,7 +55,6 @@
 	user = RobLoach
 
 [commit]
-	#template = ~/.dotfiles/.gitconfig.commit.template
 	gpgsign = true
 
 [help]

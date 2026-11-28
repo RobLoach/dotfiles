@@ -193,8 +193,6 @@ nano-test:
 # Console colors for gnome-terminal: https://github.com/Gogh-Co/Gogh
 gogh:
 	GOGH_APPLY_SCRIPT=$(DOTFILES)/dependencies/gogh/apply-colors.sh \
-	GOGH_ALACRITTY_SCRIPT=$(DOTFILES)/dependencies/gogh/apply-alacritty.py \
-	GOGH_TERMINATOR_SCRIPT=$(DOTFILES)/dependencies/gogh/apply-terminator.py \
 	TERMINAL=gnome-terminal \
 	bash $(DOTFILES)/dependencies/gogh/installs/dracula.sh
 

@@ -13,7 +13,6 @@ export BASH_COMPLETION_DIR="$DOTFILES/dependencies/bash-completion"
 
 # Path to your oh-my-bash installation.
 export OSH="$DOTFILES/dependencies/oh-my-bash"
-export AG_NO_CONTEXT=false
 
 # Set name of the theme to load. Optionally, if you set this to "random"
 # it'll load a random theme each time that oh-my-bash is loaded.
@@ -40,9 +39,6 @@ DISABLE_AUTO_UPDATE="true"
 
 # Uncomment the following line to disable auto-setting terminal title.
 # DISABLE_AUTO_TITLE="true"
-
-# Uncomment the following line to enable command auto-correction.
-ENABLE_CORRECTION="true"
 
 # Uncomment the following line to display red dots whilst waiting for completion.
 #COMPLETION_WAITING_DOTS="true"
