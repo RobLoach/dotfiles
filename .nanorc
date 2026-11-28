@@ -118,7 +118,6 @@ bind ^F   whereis main
 bind F1 exit main
 bind F2 savefile main
 bind F3 findnext main
-bind F3 findprevious main
 
 #bind ^[ unindent main # Cannot be rebound
 bind ^/ comment main

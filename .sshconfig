@@ -1,6 +1,6 @@
 Host *.drush.in
     HostKeyAlgorithms +ssh-rsa
-    PubkeyAcceptedKeyTypes +ssh-rsa
+    PubkeyAcceptedAlgorithms +ssh-rsa
 
 Host *.acquia.com
     IdentityFile ~/.ssh/acquia
