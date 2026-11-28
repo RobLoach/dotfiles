@@ -178,16 +178,19 @@ vim-clean:
 vim-test:
 	@$(call test-generated,${HOME}/.vimrc,Vim config)
 
+# nano: linked, with the syntax highlighting at ~/.nano where .nanorc includes it
 nano: submodules
-	@$(call backup,${HOME}/.nanorc)
-	@cat ${DOTFILES}/.nanorc > ${HOME}/.nanorc
-	@echo "include \"${DOTFILES}/dependencies/nano-syntax-highlighting/*.nanorc\"" >> ${HOME}/.nanorc
+	@$(call ungenerate,${HOME}/.nanorc)
+	@$(call link,$(DOTFILES)/.nanorc,${HOME}/.nanorc)
+	@$(call link,$(DOTFILES)/dependencies/nano-syntax-highlighting,${HOME}/.nano)
 
 nano-clean:
-	@$(call ungenerate,${HOME}/.nanorc)
+	@$(call unlink,${HOME}/.nanorc)
+	@$(call unlink,${HOME}/.nano)
 
 nano-test:
-	@$(call test-generated,${HOME}/.nanorc,nanorc)
+	@$(call test-link,${HOME}/.nanorc,$(DOTFILES)/.nanorc,nanorc)
+	@$(call test-link,${HOME}/.nano,$(DOTFILES)/dependencies/nano-syntax-highlighting,nano syntax highlighting)
 
 # Console colors for gnome-terminal: https://github.com/Gogh-Co/Gogh
 gogh:

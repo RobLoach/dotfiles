@@ -54,7 +54,7 @@ Everyone loves [Dotfiles](http://dotfiles.github.io). These are mine, but feel f
 | `.gitconfig` | Included from a generated `~/.gitconfig`, along with gitalias and `.gitconfig.core.excludesfile` |
 | `.sshconfig` | Symlinked to `~/.ssh/config` |
 | `.vimrc-extras.vim` | Sourced from a generated `~/.vimrc`, after amix/vimrc |
-| `.nanorc` | Copied into a generated `~/.nanorc`, with nano-syntax-highlighting |
+| `.nanorc` | Symlinked into `~`, with nano-syntax-highlighting linked to `~/.nano` |
 | `.inputrc`, `.screenrc`, `.face` | Symlinked into `~` |
 | `dot_config/*` | Each folder symlinked into `~/.config` |
 

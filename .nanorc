@@ -132,3 +132,6 @@ unbind ^J               main  # Disable justify
 unbind M-J              main  # Disable justify
 
 # Nano Syntax Highlighting
+
+# Syntax highlighting, linked by make nano
+include "~/.nano/*.nanorc"
