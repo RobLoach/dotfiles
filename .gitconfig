@@ -66,8 +66,7 @@
 [alias]
 	co = checkout
 	cm = commit -m
-	# Show verbose output about tags, branches or remotes
-	tags = tag -l
+	# Show verbose output about branches or remotes
 	branches = branch -a
 	remotes = remote -v
 	last = log -1 HEAD --stat
