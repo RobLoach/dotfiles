@@ -67,7 +67,6 @@
 [alias]
 	co = checkout
 	cm = commit -m
-	p = push
 	# Show verbose output about tags, branches or remotes
 	tags = tag -l
 	branches = branch -a
