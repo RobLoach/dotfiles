@@ -3,6 +3,12 @@ DOTFILES := $(CURDIR)
 # Tools installed by asdf with 'make deps'
 ASDF_TOOLS := nodejs php golang glab
 
+# .bashrc skips non-interactive shells, so recipes set up asdf themselves
+export ASDF_DIR := $(DOTFILES)/dependencies/asdf
+export ASDF_DATA_DIR := $(DOTFILES)/.asdf_data
+export ASDF_CONFIG_FILE := $(DOTFILES)/.asdf_data/.asdfrc
+export PATH := $(ASDF_DATA_DIR)/shims:$(ASDF_DIR)/bin:$(PATH)
+
 # Symlink $(1) to $(2), backing up anything at $(2) that isn't a symlink
 link = if [ -e "$(2)" ] && [ ! -L "$(2)" ]; then mv "$(2)" "$(2).$$(date +%Y%m%d%H%M%S).bak" && echo "Backed up $(2)"; fi; ln -sfn "$(1)" "$(2)"
 
@@ -83,7 +89,7 @@ update:
 	@git status
 
 asdf: bash submodules
-	-@for tool in $(ASDF_TOOLS); do asdf plugin add $$tool; done
+	@for tool in $(ASDF_TOOLS); do asdf plugin list | grep -qx $$tool || asdf plugin add $$tool || exit 1; done
 
 # Optional, so this reports without failing the tests
 asdf-test:
