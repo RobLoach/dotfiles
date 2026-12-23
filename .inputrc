@@ -43,8 +43,8 @@ set completion-map-case on
 # With multiple matches, only show the remaining part.
 set completion-prefix-display-length 2
 
-# Try to avoid accidental multi-line pastes being interpreted as commands
-set enable-bracketed-paste off
+# Insert pastes as one string, so a multi-line paste is not run line by line
+set enable-bracketed-paste on
 
 # Completion when in middle of word doesn't duplicate existing input. Like many useful GNU things, seems unsupported in editline.
 set skip-completed-text on
