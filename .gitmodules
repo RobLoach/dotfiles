@@ -1,8 +1,3 @@
-[submodule "dependencies/asdf"]
-	path = dependencies/asdf
-	url = https://github.com/asdf-vm/asdf.git
-	ignore = dirty
-
 [submodule "dependencies/oh-my-bash"]
 	path = dependencies/oh-my-bash
 	url = https://github.com/ohmybash/oh-my-bash.git

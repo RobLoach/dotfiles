@@ -1,0 +1,7 @@
+# mise global config: https://mise.jdx.dev/configuration.html
+# Installed with 'make deps', upgraded with 'mise upgrade'
+[tools]
+node = "latest"
+php = "latest"
+go = "latest"
+glab = "latest"

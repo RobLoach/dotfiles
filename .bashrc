@@ -6,9 +6,7 @@ esac
 
 # Find the dotfiles from wherever ~/.bashrc links to
 export DOTFILES="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
-export ASDF_DIR="$DOTFILES/dependencies/asdf"
-export ASDF_DATA_DIR="$DOTFILES/.asdf_data"
-export ASDF_CONFIG_FILE="$DOTFILES/.asdf_data/.asdfrc"
+export MISE_DATA_DIR="$DOTFILES/.mise/data"
 export BASH_COMPLETION_DIR="$DOTFILES/dependencies/bash-completion"
 
 # Path to your oh-my-bash installation.
@@ -90,7 +88,6 @@ OMB_USE_SUDO=false
 completions=(
 	#defaults
 	git
-	asdf
 	composer
 	bash
 )
@@ -111,7 +108,6 @@ aliases=(
 plugins=(
 	rob
 	git
-	asdf
 	donottrack
 )
 

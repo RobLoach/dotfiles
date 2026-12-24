@@ -7,6 +7,7 @@ for dir in \
 	"$HOME/Documents/RetroArch" \
 	"$HOME/.cargo/bin" \
 	"$HOME/.lando/bin" \
+	"$DOTFILES/.mise/bin" \
 	"$DOTFILES/vendor/bin" \
 	"$HOME/.config/composer/vendor/bin" \
 	"$DOTFILES/node_modules/.bin"; do
@@ -16,6 +17,11 @@ for dir in \
 done
 unset dir
 export PATH
+
+# mise: https://mise.jdx.dev
+if [[ -x "${DOTFILES}/.mise/bin/mise" ]]; then
+	eval "$("${DOTFILES}/.mise/bin/mise" activate bash)"
+fi
 
 # Dotenv
 if [[ -f "${HOME}/.env" ]]; then
