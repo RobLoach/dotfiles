@@ -5,7 +5,7 @@ Everyone loves [Dotfiles](http://dotfiles.github.io). These are mine, but feel f
 ## Features
 
 - [oh-my-bash](https://github.com/ohmybash/oh-my-bash) for a minimalist bash theme
-- [asdf-vm](https://asdf-vm.com/) for version management of development tools
+- [mise](https://mise.jdx.dev/) for version management of development tools
 - [nano syntax highlighting](https://github.com/galenguyer/nano-syntax-highlighting) for improved nano-ing
 - [vimrc](https://github.com/amix/vimrc/) for the ultimate vim experience
 - [Gogh](https://github.com/Gogh-Co/Gogh?tab=readme-ov-file#--gogh) for consistent terminal emulator color schemes
@@ -36,7 +36,7 @@ Everyone loves [Dotfiles](http://dotfiles.github.io). These are mine, but feel f
   make -C ~/.dotfiles
   ```
 
-3. Optionally, install Node.js, PHP, Go and glab with asdf, along with the npm and Composer applications:
+3. Optionally, install mise along with Node.js, PHP, Go and glab, and the npm and Composer applications:
   ``` bash
   make deps -C ~/.dotfiles
   ```
@@ -65,7 +65,8 @@ Anything already in the way is backed up with a `.bak` suffix.
 - `~/.env`, if it exists, is sourced and its variables exported to every shell.
 - `.gitconfig` sets Rob's name and GPG key, and signs every commit and tag. Change the `[user]` section, or turn off `commit.gpgsign` and `tag.gpgsign`, before using it yourself.
 - The `gl` alias runs [glab](https://gitlab.com/gitlab-org/cli), replacing oh-my-bash's `git pull` alias.
-- asdf is pinned to 0.15, the last bash release, so `make update` leaves it alone.
+- mise and its tools live in `.mise`. The tools are listed in `dot_config/mise/config.toml`; `mise upgrade` updates them, and `make update` updates mise itself.
+- PHP is compiled from source, so `make deps` needs [its build dependencies](https://github.com/jdx/vfox-php#requirements).
 
 ## Uninstall
 
@@ -89,6 +90,8 @@ make update -C ~/.dotfiles
 ```
 
 After pulling changes that rename submodules, run `git submodule sync` to point existing checkouts at them.
+
+After pulling the switch from asdf to mise, remove the old asdf files with `rm -rf .asdf_data dependencies/asdf`, then run `make install deps`.
 
 ## License
 
